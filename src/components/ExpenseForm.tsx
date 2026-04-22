@@ -120,7 +120,7 @@ export default function ExpenseForm() {
                     placeholder='Ej: 300'
                     className='bg-slate-100 p-2'
                     name='amount'
-                    value={expense.amount}
+                    value={expense.amount === 0 ? '' : expense.amount}
                     onChange={handleInputChange}
                 />
             </div>
