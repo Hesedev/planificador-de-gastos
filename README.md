@@ -1,73 +1,84 @@
-# React + TypeScript + Vite
+```
+# 💰 Planificador de Gastos - Control de Presupuesto
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación moderna desarrollada con **React 18** y **TypeScript** para la gestión inteligente de finanzas personales. Permite establecer un presupuesto, registrar gastos por categorías, filtrar y visualizar el saldo disponible en tiempo real mediante una interfaz fluida y responsiva.
 
-Currently, two official plugins are available:
+## 🚀 Funcionalidades Principales
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Gestión de Presupuesto**: Control total sobre el dinero disponible y el gasto acumulado.
+- **CRUD de Gastos**: Crear, leer, actualizar y eliminar gastos de forma intuitiva.
+- **Filtrado por Categorías**: Visualización segmentada de los consumos.
+- **Swipe Actions**: Interfaz táctil para editar o borrar gastos deslizando (usando `react-swipeable-list`).
+- **Persistencia Local**: Los datos se mantienen en el navegador mediante `localStorage`.
+- **Diseño Responsivo**: Adaptado para dispositivos móviles y escritorio con **Tailwind CSS**.
 
-## React Compiler
+## 🛠️ Arquitectura Técnica
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+- **Context API + useReducer**: Gestión de estado global centralizada para evitar el *prop drilling*.
+- **Estado Derivado**: Cálculos de saldo (`availableBudget`) y totales (`spentBudget`) realizados dinámicamente mediante `useMemo` para garantizar sincronización total.
+- **Tipado Estricto**: Uso integral de interfaces y tipos de TypeScript para un código robusto y mantenible.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 📦 Guía de Despliegue en GitHub Pages
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Debido a que GitHub Pages aloja los sitios en una subcarpeta (`/nombre-del-repo/`), se deben seguir estos pasos para evitar errores 404 en recursos y estilos:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Instalación
+```bash
+npm install gh-pages --save-dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Configuración de `vite.config.ts`
+Es **obligatorio** definir la base con el nombre de tu repositorio:
+```typescript
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+export default defineConfig({
+  plugins: [react()],
+  base: '/nombre-de-tu-repositorio/', 
+})
 ```
+
+### 3. Configuración de `package.json`
+Añade la URL del sitio y los comandos de despliegue:
+```json
+"homepage": "[https://tu-usuario.github.io/nombre-de-tu-repositorio/](https://tu-usuario.github.io/nombre-de-tu-repositorio/)",
+"scripts": {
+  "predeploy": "npm run build",
+  "deploy": "gh-pages -d dist",
+  ...
+}
+```
+
+### 4. Referencia de Imágenes y Assets
+Para que las imágenes carguen correctamente en producción, utiliza la variable de entorno de Vite:
+```tsx
+<img 
+  src={`${import.meta.env.BASE_URL}icono_nombre.svg`} 
+  alt="Icono" 
+/>
+```
+
+### 5. Ejecutar Despliegue
+```bash
+npm run deploy
+```
+
+---
+
+## 🛠️ Instalación Local
+
+1. Clonar el repositorio:
+   ```bash
+   git clone [https://github.com/tu-usuario/nombre-del-repo.git](https://github.com/tu-usuario/nombre-del-repo.git)
+   ```
+2. Instalar dependencias:
+   ```bash
+   npm install
+   ```
+3. Iniciar entorno de desarrollo:
+   ```bash
+   npm run dev
+   ```
